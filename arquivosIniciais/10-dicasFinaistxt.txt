@@ -1,0 +1,6 @@
+Dicas finais
+Os cartões lentos levam mais de meio minuto para responder, e esperar isso a cada teste local cansa. Nada impede que o atraso seja configurável no seu ambiente de testes, desde que o modo padrão, o do avaliador, siga a lista do gateway.
+
+Teste de concorrência que passa uma vez não prova nada. Rode a rajada do passo 15 várias vezes, em eventos novos, antes de confiar nela. Pelo mesmo motivo, depois do último merge rode o fluxo inteiro contra a main, a partir de um clone limpo: é quando as features se encontram que as falhas aparecem.
+
+Relatório verde é promessa; o fluxo do avaliador é a cobrança.

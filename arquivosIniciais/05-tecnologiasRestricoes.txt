@@ -1,0 +1,5 @@
+Tecnologias e restrições
+Agente de código: Claude Code, Codex, Gemini CLI ou Cursor (pode combinar).
+Git e GitHub, com PRs.
+Docker.
+A stack do produto é livre, com uma restrição: a máquina do avaliador tem só Linux ou macOS, Docker, Git e Node.js LTS, então qualquer runtime além do Node roda em container. No Windows, desenvolva no WSL.

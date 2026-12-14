@@ -1,0 +1,9 @@
+Entregável
+Um repositório público no GitHub, com tudo na branch main, cujo README tenha:
+
+Como rodar: pré-requisitos e os comandos de subir, derrubar e gates.
+Endereços: onde ficam o produto ($WEB) e a API de parceiros ($API).
+Credenciais: organizador A, organizador B, participante da seed e chave de parceiro.
+Mapa dos artefatos: onde estão o PRD, a pasta de cada feature (spec, plano, contrato e relatórios), o arquivo de estado e o AGENTS.md, mais os links dos PRs da wave paralela.
+Decisões: a stack e por quê, como R07 foi garantida sob concorrência, como a resposta assíncrona do gateway foi implementada e como a avaliação foi isolada do implementador.
+Regras de entrega: um projeto por repositório; os PRs da wave paralela continuam visíveis no GitHub (as branches podem ser apagadas depois do merge).

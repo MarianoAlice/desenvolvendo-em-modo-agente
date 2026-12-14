@@ -1,0 +1,39 @@
+Ambiente e harness
+Em um clone limpo, o comando de subida do README deixa o produto acessível, com a seed carregada, sem nenhum outro passo.
+Depois de derrubar, subir de novo funciona sem erro, inclusive na seed.
+O comando de derrubar encerra tudo que a subida iniciou: nenhuma porta do produto responde e nenhum container do projeto continua rodando.
+O comando de gates passa na main e roda testes automatizados.
+O produto sobe e vende no modo simulado sem nenhuma chave de pagamento.
+O AGENTS.md da raiz tem os comandos de subir, derrubar e gates e o mapa dos artefatos; o arquivo específico da ferramenta, se houver, aponta para ele.
+Produto
+Rascunho fica fora da vitrine e da listagem da API; publicado aparece (R02).
+Data de início no passado é rejeitada (R01).
+Reduzir a lotação abaixo das vagas ocupadas é rejeitado, e aumentar é aceito (R03).
+A compra pela vitrine nasce pendente, fica confirmada em até 5 segundos com o cartão final 0001 e aparece em "Meus ingressos" com evento, status e código (R06, R08, R09).
+Compra pendente ocupa vaga até a resposta do gateway, e a recusa libera a vaga (R05, R06, R08).
+Sem vaga, a vitrine exibe Ingressos esgotados e a API responde 409 com sold_out (R07).
+Em duas rodadas, cada uma em um evento novo com lotação 5, 30 compras simultâneas pela API resultam em exatamente 5 respostas 202 e 25 respostas 409 (R07).
+A receita usa o preço vigente em cada compra (R03, R12).
+O check-in exibe a mensagem exata de cada situação da lista de R10.
+O evento cancelado sai da vitrine e da API, recusa compras pela API (404 com event_not_available) e não pode ser editado (R11).
+Após o cancelamento, confirmados ficam estornados e pendentes ficam cancelados em até 10 segundos, e continuam assim depois que o gateway responde (R11).
+Cada número do painel conferido no Fluxo do avaliador bate com o estado dos ingressos (R12).
+Na área de organizador, um organizador não vê dados de evento de outro, nem pela lista nem pelo endereço direto, e participante e visitante não acessam essa área (R13).
+API de parceiros
+As três rotas seguem o contrato fixo: campos, status HTTP e códigos de erro.
+Sem chave ou com chave inválida, as três rotas respondem 401 com unauthorized.
+Compras pela API contam na lotação, no painel, no check-in e no cancelamento como as da vitrine.
+Especificação
+O PRD tem pelo menos 5 features com ID, o que cada uma provê e consome, grafo de dependências, waves (uma delas com duas ou mais features) e seção de fora de escopo.
+Cada dependência do grafo tem pelo menos um critério cross-feature no PRD.
+Cada regra, de R01 a R13, é citada em pelo menos um critério do PRD.
+Cada feature tem spec, plano e contrato, e o contrato mapeia cada critério da feature a pelo menos um item verificável.
+Cada critério cross-feature do PRD aparece no mapeamento de pelo menos um contrato.
+Avaliação e estado
+Cada feature tem pelo menos um relatório de avaliação com data, commit avaliado, ferramenta e modelo e veredito por item com evidência.
+O relatório mais recente de cada feature aprova todos os itens do contrato.
+Nenhum relatório foi alterado depois do commit que o criou.
+O arquivo de estado lista todas as features como concluídas, com o caminho do relatório mais recente, e todos os caminhos existem.
+Paralelismo e entrega
+Uma wave de duas ou mais features foi implementada em branches separadas ao mesmo tempo: os PRs estão mergeados e listados no README, e o primeiro commit de cada PR é anterior ao último commit dos outros.
+O README tem todas as seções descritas em Entregável.

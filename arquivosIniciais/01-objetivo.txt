@@ -1,0 +1,15 @@
+Objetivo
+Entregar, em um repositório público no GitHub:
+
+o produto Catraca funcionando conforme o brief e subindo com um único comando;
+o PRD, com features, dependências, waves e critérios de aceite, inclusive os que atravessam features;
+spec, plano e contrato de cada feature;
+os relatórios de avaliação de cada feature, produzidos por um agente separado do implementador;
+o arquivo de estado do projeto;
+o harness mínimo: comandos de subir, derrubar e rodar os gates, seed e AGENTS.md;
+pelo menos uma wave entregue em paralelo, integrada por PRs;
+um README que diz como rodar e onde está cada artefato.
+Esforço de referência: de 8 a 12 horas, somando o tempo dos agentes e o seu.
+
+Comportamento esperado: o brief
+Esta seção é o brief da fundadora. Tudo que o avaliador testa no produto está aqui; o resto (stack, telas fora do que as regras fixam, divisão em features e modelagem) é decisão sua. As regras têm identificador, de R01 a R13, para que o seu PRD e os seus contratos possam rastreá-las.

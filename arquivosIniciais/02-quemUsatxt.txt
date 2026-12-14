@@ -1,0 +1,14 @@
+Quem usa
+Visitante: sem login, vê a vitrine de eventos.
+Participante: cria a própria conta (nome, e-mail e senha), entra, sai, compra ingressos e vê os próprios ingressos.
+Organizador: não se cadastra pelo produto; as contas de organizador vêm da seed. Cria e opera os próprios eventos.
+Parceiro: sistema externo que vende ingressos pela API de parceiros, autenticado por uma chave.
+Status do ingresso
+Na interface aparece o rótulo; na API, o valor. Para cada status, o rótulo, o valor na API e quando ele se aplica:
+
+pendente (pending): compra criada, aguardando a resposta do gateway
+confirmado (confirmed): o gateway aprovou
+recusado (declined): o gateway recusou
+cancelado (cancelled): estava pendente quando o evento foi cancelado
+estornado (refunded): estava confirmado quando o evento foi cancelado
+Ter passado pelo check-in não é um status: é uma informação à parte (na API, o campo checkedIn).

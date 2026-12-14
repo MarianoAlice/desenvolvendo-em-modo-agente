@@ -1,0 +1,10 @@
+Fora de escopo
+Deploy e qualquer ambiente além do local.
+Gateway de pagamento real, e-mail e notificações.
+App mobile e qualidade visual: nenhum critério avalia design.
+Cadastro de organizador pelo produto.
+Mais de um ingresso por compra, mapa de assentos, cancelamento ou transferência de ingresso pelo participante.
+Atualização em tempo real: recarregar a página para ver o status novo basta.
+Fuso horário: use o que preferir; o fluxo só usa datas com pelo menos um dia de folga.
+Critérios de aceite
+Todos são obrigatórios. O Fluxo do avaliador, logo depois, mostra como cada um é verificado.

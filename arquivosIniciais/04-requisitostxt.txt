@@ -1,0 +1,44 @@
+Requisitos
+O brief diz o que o produto faz. Os requisitos dizem como ele precisa chegar lá.
+
+1. Um PRD que conecta as features
+Conceitos do curso: SDD - Fundamentos (PRD Writer, Consumes/Provides, grafo de dependências e waves) e Desenvolvimento paralelo com SDD (integração entre features e a regra de ouro do handoff).
+
+O brief vira um PRD. A divisão em features é sua; ao final, o PRD precisa:
+
+ter pelo menos 5 features, cada uma com um ID;
+declarar o que cada feature provê e o que consome das outras;
+trazer o grafo de dependências e as waves, com pelo menos uma wave de duas ou mais features;
+ter critérios de aceite por feature e, para cada dependência do grafo, pelo menos um critério cross-feature que comprove que o que uma feature provê chega e funciona na que consome;
+citar cada regra, de R01 a R13, em pelo menos um critério;
+ter uma seção de fora de escopo.
+2. Spec, plano e contrato por feature
+Conceitos do curso: SDD - Fundamentos (Spec Writer) e Desenvolvendo projeto prático (o contrato como acordo entre implementador e avaliador).
+
+Cada feature tem uma spec com as decisões técnicas, um plano em etapas e um contrato. O contrato é o que o avaliador vai exercitar: os pré-requisitos de ambiente, itens verificáveis por comando ou efeito observável e um mapeamento que liga cada critério da feature no PRD a pelo menos um item. Cada critério cross-feature fica coberto no contrato de pelo menos uma das features envolvidas. O formato é livre; o do curso serve.
+
+3. Harness mínimo
+Conceitos do curso: Introdução a Harness Engineering, Projeto prático (AGENTS.md, gates e scripts de ambiente) e Pós implementação (seed e subida do ambiente).
+
+Agentes, avaliador e corretor precisam de um ambiente que não dependa de ninguém. Ao final:
+
+um comando sobe tudo a partir de um clone limpo, com a seed carregada, sem nenhum outro passo;
+um comando derruba tudo que a subida iniciou;
+um comando roda os gates do projeto, testes automatizados incluídos, e passa na main;
+a seed cria dois organizadores e um participante e pode rodar de novo sem erro; credenciais e chave de parceiro ficam no README;
+o modo padrão usa o gateway simulado, sem nenhuma chave real;
+um AGENTS.md na raiz é a porta de entrada dos agentes, com esses comandos, as regras do projeto e o mapa dos artefatos; se a sua ferramenta lê outro arquivo (ex.: CLAUDE.md), ele aponta para o AGENTS.md.
+4. Entrega em waves, com uma em paralelo
+Conceitos do curso: Desenvolvimento paralelo com SDD (worktrees e conflitos) e Paralelização e tmux.
+
+As features são implementadas por agentes, na ordem das waves do PRD. Pelo menos uma wave de duas ou mais features é implementada em paralelo: cada feature na sua branch (em worktree ou equivalente), ao mesmo tempo, integradas à main por PRs. A prova é a lista de commits dos PRs no GitHub, que continua lá mesmo com squash e com a branch apagada: o primeiro commit de cada PR da wave é anterior ao último commit dos outros. Conflito de merge faz parte do jogo.
+
+5. Avaliação independente
+Conceitos do curso: Introdução a Harness Engineering (self-evaluation bias), Desenvolvendo projeto prático (evaluator) e Pós implementação (o ciclo de implementar, avaliar e corrigir).
+
+Quem implementou não avalia. Cada feature é avaliada contra o seu contrato por um agente com contexto separado do implementador (outra sessão ou um subagente novo, de contexto vazio), e cada avaliação gera um relatório novo, que não é alterado depois de commitado. O relatório registra a data, o commit avaliado, a ferramenta e o modelo usados e o veredito de cada item do contrato, com evidência (saída de comando, resposta HTTP, screenshot). Item reprovado volta para correção e para uma nova avaliação, até o relatório mais recente da feature aprovar tudo. O relatório atesta a feature no commit avaliado, na branch ou na main; se uma feature posterior mudar o comportamento de outra, quem pega a regressão é o Fluxo do avaliador, rodado na main ao final.
+
+6. Estado do projeto
+Conceitos do curso: Desenvolvendo projeto prático (o arquivo de tracking) e Princípios de Harness Engineering (artefatos e estado).
+
+Um arquivo de estado (formato livre, ex.: JSON) diz, para cada feature, o status e o caminho do relatório de avaliação mais recente. Ele é a memória do projeto entre sessões e precisa bater com a realidade na entrega.

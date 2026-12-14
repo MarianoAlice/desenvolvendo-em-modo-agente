@@ -1,0 +1,42 @@
+{
+  "project": "catraca",
+  "updatedAt": null,
+  "features": {
+    "F01": {
+      "id": "F01",
+      "name": "Auth e acesso",
+      "status": "pending",
+      "latestReport": null
+    },
+    "F02": {
+      "id": "F02",
+      "name": "Eventos",
+      "status": "pending",
+      "latestReport": null
+    },
+    "F03": {
+      "id": "F03",
+      "name": "Compras, ocupação e gateway",
+      "status": "pending",
+      "latestReport": null
+    },
+    "F04": {
+      "id": "F04",
+      "name": "API de parceiros",
+      "status": "pending",
+      "latestReport": null
+    },
+    "F05": {
+      "id": "F05",
+      "name": "Check-in",
+      "status": "pending",
+      "latestReport": null
+    },
+    "F06": {
+      "id": "F06",
+      "name": "Painel",
+      "status": "pending",
+      "latestReport": null
+    }
+  }
+}
