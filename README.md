@@ -62,9 +62,24 @@ Cada pasta de feature contém `spec.md`, `plan.md`, `contract.md` e `reports/`.
 
 ## PRs da wave paralela (F04 + F05)
 
-Wave 4 do [PRD](documentacao/prd.md): F04 API de parceiros e F05 Check-in em branches simultâneas.
+Wave 4 do [PRD](documentacao/prd.md): F04 API de parceiros e F05 Check-in em branches simultâneas, mergeadas em `main`.
 
-- _(links preenchidos após abrir os PRs no GitHub)_
+Prova de sobreposição (primeiro commit de cada um é anterior ao último do outro):
+
+| Feature | Branch | Primeiro commit | Último commit |
+|---|---|---|---|
+| F04 | [`feature/F04-partner-api`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/tree/feature/F04-partner-api) | [`1698528`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/commit/1698528) 20:01:25 | [`6e9b02a`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/commit/6e9b02a) 20:01:46 |
+| F05 | [`feature/F05-checkin`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/tree/feature/F05-checkin) | [`6b4cd48`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/commit/6b4cd48) 20:01:41 | [`e411734`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/commit/e411734) 20:02:03 |
+
+Merges em `main`:
+
+- F04: [`ac19db3`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/commit/ac19db3)
+- F05: [`65afa99`](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/commit/65afa99)
+
+Compare (diff da wave):
+
+- [F04 vs base](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/compare/945e79a...feature/F04-partner-api)
+- [F05 vs base](https://github.com/MarianoAlice/desenvolvendo-em-modo-agente/compare/945e79a...feature/F05-checkin)
 
 ## Regras de entrega
 

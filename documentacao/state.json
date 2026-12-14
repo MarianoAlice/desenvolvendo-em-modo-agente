@@ -1,42 +1,42 @@
 {
   "project": "catraca",
-  "updatedAt": null,
+  "updatedAt": "2026-12-14T23:05:00-03:00",
   "features": {
     "F01": {
       "id": "F01",
       "name": "Auth e acesso",
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "documentacao/features/F01-auth/reports/001.md"
     },
     "F02": {
       "id": "F02",
       "name": "Eventos",
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "documentacao/features/F02-events/reports/001.md"
     },
     "F03": {
       "id": "F03",
       "name": "Compras, ocupação e gateway",
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "documentacao/features/F03-purchases/reports/001.md"
     },
     "F04": {
       "id": "F04",
       "name": "API de parceiros",
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "documentacao/features/F04-partner-api/reports/001.md"
     },
     "F05": {
       "id": "F05",
       "name": "Check-in",
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "documentacao/features/F05-checkin/reports/001.md"
     },
     "F06": {
       "id": "F06",
       "name": "Painel",
-      "status": "pending",
-      "latestReport": null
+      "status": "done",
+      "latestReport": "documentacao/features/F06-painel/reports/001.md"
     }
   }
 }
