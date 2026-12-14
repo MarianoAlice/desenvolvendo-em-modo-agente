@@ -3,6 +3,9 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { purchaseTicket } from "@/lib/purchase";
+import { checkIn } from "@/lib/checkin";
+import { requireOrganizer } from "./actions-auth";
+import { eventForOrganizer } from "@/lib/events";
 
 export async function buyAction(formData: FormData) {
   const session = getSession();
@@ -24,4 +27,16 @@ export async function buyAction(formData: FormData) {
     redirect(`/?erro=indisponivel&evento=${eventId}`);
   }
   redirect("/meus-ingressos");
+}
+
+export async function checkInAction(formData: FormData) {
+  const session = await requireOrganizer();
+  const eventId = String(formData.get("eventId") || "");
+  const code = String(formData.get("code") || "");
+  const event = await eventForOrganizer(eventId, session.userId);
+  if (!event) redirect("/organizador");
+  const message = await checkIn(eventId, code);
+  redirect(
+    `/organizador/eventos/${eventId}?checkin=${encodeURIComponent(message)}`
+  );
 }
