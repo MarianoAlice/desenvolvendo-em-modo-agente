@@ -8,6 +8,7 @@ import {
   publishEventAction,
   updateEventAction
 } from "../../../actions-events";
+import { checkInAction } from "../../../actions-tickets";
 
 function toLocalInput(d: Date | string) {
   const date = d instanceof Date ? d : new Date(d);
@@ -134,6 +135,28 @@ export default async function GestaoEvento({
         </form>
       )}
 
+      <section className="card">
+        <h2>Check-in</h2>
+        {searchParams.checkin && (
+          <div
+            className={
+              searchParams.checkin === "Entrada liberada" ? "flash ok" : "flash err"
+            }
+          >
+            {searchParams.checkin}
+          </div>
+        )}
+        {cancelled ? (
+          <p>Evento cancelado</p>
+        ) : (
+          <form action={checkInAction}>
+            <input type="hidden" name="eventId" value={event.id} />
+            <label htmlFor="code">Código do ingresso</label>
+            <input id="code" name="code" required />
+            <button type="submit">Registrar</button>
+          </form>
+        )}
+      </section>
     </main>
   );
 }
